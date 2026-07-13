@@ -1,3 +1,28 @@
+function renderAuthArea() {
+  const areaEl = document.getElementById("auth-area");
+  const user = getCurrentUser();
+
+  if (!user) {
+    areaEl.innerHTML = `
+      <a href="auth/login.html" class="auth-link">로그인</a>
+      <a href="auth/signup.html" class="auth-link">회원가입</a>
+    `;
+    return;
+  }
+
+  areaEl.innerHTML = `
+    <div class="user-chip">
+      <span class="user-name">${user.name}님</span>
+      <button class="logout-link" id="logout-btn">로그아웃</button>
+    </div>
+  `;
+
+  document.getElementById("logout-btn").addEventListener("click", () => {
+    logout();
+    renderAuthArea();
+  });
+}
+
 function renderCategories() {
   const gridEl = document.getElementById("category-grid");
 
@@ -59,5 +84,6 @@ function renderPopularMenus() {
   });
 }
 
+renderAuthArea();
 renderCategories();
 renderPopularMenus();

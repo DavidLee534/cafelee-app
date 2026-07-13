@@ -1,3 +1,9 @@
+if (!isLoggedIn()) {
+  const redirect = encodeURIComponent(location.pathname + location.search);
+  window.location.href = `../auth/login.html?redirect=${redirect}`;
+  throw new Error("로그인이 필요합니다.");
+}
+
 function buildOrderSummary(order) {
   const firstItem = order.items[0];
   const restCount = order.items.length - 1;
@@ -12,7 +18,7 @@ function getOrderItemQuantity(order) {
 
 function renderOrderList() {
   const listEl = document.getElementById("order-list");
-  const orders = getOrders();
+  const orders = getOrdersByUser(getCurrentUser().id);
 
   if (orders.length === 0) {
     listEl.innerHTML = `<p class="empty-state">주문 내역이 없습니다.</p>`;

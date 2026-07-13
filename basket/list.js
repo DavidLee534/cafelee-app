@@ -123,6 +123,12 @@ function init() {
 
   if (btnOrder) {
     btnOrder.addEventListener("click", () => {
+      if (!isLoggedIn()) {
+        const redirect = encodeURIComponent(location.pathname + location.search);
+        window.location.href = `../auth/login.html?redirect=${redirect}`;
+        return;
+      }
+
       const newOrder = checkoutCart();
       if (newOrder) {
         // Show success modal

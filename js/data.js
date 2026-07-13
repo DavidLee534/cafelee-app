@@ -3,10 +3,10 @@
    ========================================================================== */
 
 const CATEGORIES = [
-  { id: "coffee", name: "커피" },
-  { id: "non-coffee", name: "논커피" },
-  { id: "tea", name: "티" },
-  { id: "dessert", name: "디저트" },
+  { id: "coffee", name: "커피", icon: "☕", color: "#5a3825" },
+  { id: "non-coffee", name: "논커피", icon: "🥤", color: "#7a9e8e" },
+  { id: "tea", name: "티", icon: "🍵", color: "#6b8f4e" },
+  { id: "dessert", name: "디저트", icon: "🍰", color: "#c1863f" },
 ];
 
 const MENUS = [
@@ -122,6 +122,8 @@ const MENUS = [
   },
 ];
 
+const ORDER_STATUS_OPTIONS = ["주문완료", "준비중", "제조완료", "픽업완료", "주문취소"];
+
 const ORDERS = [
   {
     id: 1001,
@@ -185,6 +187,10 @@ function getOrders() {
   );
 }
 
+function getOrdersByUser(userId) {
+  return getOrders().filter((order) => order.userId === userId);
+}
+
 function getOrderById(orderId) {
   const orders = getStoredOrdersRaw();
   return orders.find((order) => order.id === Number(orderId)) || null;
@@ -195,4 +201,18 @@ function getOrderTotal(order) {
     (total, item) => total + item.price * item.quantity,
     0
   );
+}
+
+function saveOrders(orders) {
+  localStorage.setItem("cafe-app-orders", JSON.stringify(orders));
+}
+
+function updateOrderStatus(orderId, status) {
+  const orders = getStoredOrdersRaw();
+  const index = orders.findIndex((order) => order.id === Number(orderId));
+  if (index === -1) return null;
+
+  orders[index] = { ...orders[index], status };
+  saveOrders(orders);
+  return orders[index];
 }

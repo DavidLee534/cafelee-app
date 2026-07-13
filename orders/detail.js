@@ -1,3 +1,9 @@
+if (!isLoggedIn()) {
+  const redirect = encodeURIComponent(location.pathname + location.search);
+  window.location.href = `../auth/login.html?redirect=${redirect}`;
+  throw new Error("로그인이 필요합니다.");
+}
+
 function getOrderIdFromUrl() {
   const params = new URLSearchParams(window.location.search);
   return params.get("id");
@@ -8,7 +14,7 @@ function renderOrderDetail() {
   const orderId = getOrderIdFromUrl();
   const order = getOrderById(orderId);
 
-  if (!order) {
+  if (!order || order.userId !== getCurrentUser().id) {
     container.innerHTML = `<p class="empty-state">주문을 찾을 수 없습니다.</p>`;
     return;
   }

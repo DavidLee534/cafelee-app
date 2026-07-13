@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 - 카페 앱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="page-header glass">
+    <a href="../index.html" class="icon-btn back-link" aria-label="메인으로">
+      <span aria-hidden="true">←</span>
+    </a>
+    <div class="header-text">
+      <h1>마이페이지</h1>
+      <p id="header-sub">나의 주문을 한눈에 확인해보세요</p>
+    </div>
+    <button class="icon-btn logout-btn" id="logout-btn" aria-label="로그아웃">
+      <span aria-hidden="true">🚪</span>
+    </button>
+  </header>
+
+  <main class="my-body">
+    <section class="stat-row">
+      <div class="stat-card glass">
+        <span class="stat-label">총 주문 횟수</span>
+        <span class="stat-value" id="stat-order-count">0회</span>
+      </div>
+      <div class="stat-card glass">
+        <span class="stat-label">누적 결제 금액</span>
+        <span class="stat-value" id="stat-total-amount">0원</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">최근 주문</h2>
+        <a href="../orders/list.html" class="section-link">전체보기 →</a>
+      </div>
+      <div class="recent-orders" id="recent-orders"></div>
+    </section>
+
+    <section class="quick-links">
+      <a href="../orders/list.html" class="quick-link glass">
+        <span class="quick-link-icon">🧾</span>
+        <span>주문내역</span>
+      </a>
+      <a href="../basket/list.html" class="quick-link glass">
+        <span class="quick-link-icon">🛒</span>
+        <span>장바구니</span>
+      </a>
+      <a href="../menus/list.html" class="quick-link glass">
+        <span class="quick-link-icon">☕</span>
+        <span>메뉴</span>
+      </a>
+      <a href="stats.html" class="quick-link glass">
+        <span class="quick-link-icon">📊</span>
+        <span>소비 통계</span>
+      </a>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

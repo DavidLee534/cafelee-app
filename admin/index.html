@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대시보드 - 카페 앱 관리자</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="admin-sidebar glass">
+      <div class="sidebar-brand">
+        <span class="brand-emoji">☕</span>
+        <h1 class="brand-title">Cafe Admin</h1>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="index.html" class="menu-item active">
+          <span class="menu-icon">📊</span> 대시보드
+        </a>
+        <a href="menus/list.html" class="menu-item">
+          <span class="menu-icon">📋</span> 메뉴 관리
+        </a>
+        <a href="orders/list.html" class="menu-item">
+          <span class="menu-icon">🛍️</span> 주문 관리
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" class="btn btn-outline btn-sm">
+          <span>🏠</span> 고객 홈 바로가기
+        </a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="main-header glass">
+        <div class="header-info">
+          <h2>대시보드</h2>
+          <p>매장 현황을 한눈에 확인하세요.</p>
+        </div>
+      </header>
+
+      <section class="stat-grid">
+        <div class="stat-card glass">
+          <span class="stat-icon">🛍️</span>
+          <div class="stat-body">
+            <span class="stat-label">전체 주문</span>
+            <span class="stat-value" id="stat-order-count">0건</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">💰</span>
+          <div class="stat-body">
+            <span class="stat-label">총 매출</span>
+            <span class="stat-value" id="stat-revenue">0원</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">☕</span>
+          <div class="stat-body">
+            <span class="stat-label">등록 메뉴</span>
+            <span class="stat-value" id="stat-menu-count">0개</span>
+          </div>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon">🚫</span>
+          <div class="stat-body">
+            <span class="stat-label">취소 주문</span>
+            <span class="stat-value" id="stat-cancelled-count">0건</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="recent-section glass">
+        <div class="section-head">
+          <h3>최근 주문</h3>
+          <a href="orders/list.html" class="section-link">전체 보기 →</a>
+        </div>
+        <div class="recent-order-list" id="recent-order-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="index.js" defer></script>
+</body>
+</html>
