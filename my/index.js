@@ -1,3 +1,16 @@
+if (!isLoggedIn()) {
+  const redirect = encodeURIComponent(location.pathname + location.search);
+  window.location.href = `../auth/login.html?redirect=${redirect}`;
+  throw new Error("로그인이 필요합니다.");
+}
+
+const currentUser = getCurrentUser();
+document.getElementById("header-sub").textContent = `${currentUser.name}님의 주문을 한눈에 확인해보세요`;
+document.getElementById("logout-btn").addEventListener("click", () => {
+  logout();
+  window.location.href = "../index.html";
+});
+
 function buildOrderSummary(order) {
   const firstItem = order.items[0];
   const restCount = order.items.length - 1;
@@ -11,7 +24,7 @@ function getOrderItemQuantity(order) {
 }
 
 function renderStats() {
-  const orders = getOrders();
+  const orders = getOrdersByUser(currentUser.id);
   const paidOrders = orders.filter((order) => order.status !== "주문취소");
   const totalAmount = paidOrders.reduce(
     (sum, order) => sum + getOrderTotal(order),
@@ -24,7 +37,7 @@ function renderStats() {
 
 function renderRecentOrders() {
   const listEl = document.getElementById("recent-orders");
-  const orders = getOrders().slice(0, 3);
+  const orders = getOrdersByUser(currentUser.id).slice(0, 3);
 
   if (orders.length === 0) {
     listEl.innerHTML = `<p class="empty-state">아직 주문 내역이 없습니다.</p>`;

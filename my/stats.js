@@ -1,9 +1,15 @@
+if (!isLoggedIn()) {
+  const redirect = encodeURIComponent(location.pathname + location.search);
+  window.location.href = `../auth/login.html?redirect=${redirect}`;
+  throw new Error("로그인이 필요합니다.");
+}
+
 const FALLBACK_CATEGORY = { id: "etc", name: "기타", icon: "📦", color: "#9c8f80" };
 
 let chartView = "donut";
 
 function getPaidOrders() {
-  return getOrders().filter((order) => order.status !== "주문취소");
+  return getOrdersByUser(getCurrentUser().id).filter((order) => order.status !== "주문취소");
 }
 
 function getItemCategory(item) {

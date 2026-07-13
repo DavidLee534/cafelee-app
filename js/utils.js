@@ -18,6 +18,57 @@ function formatDate(date) {
   return `${yyyy}.${mm}.${dd}`;
 }
 
+/* ---------------- 회원가입 / 로그인 ---------------- */
+
+const USERS_STORAGE_KEY = "cafe-app-users";
+const SESSION_STORAGE_KEY = "cafe-app-session";
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function getUsers() {
+  const raw = localStorage.getItem(USERS_STORAGE_KEY);
+  return raw ? JSON.parse(raw) : [];
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+}
+
+function signup({ name, email, password }) {
+  const users = getUsers();
+  if (users.some((u) => u.email === email)) {
+    return { ok: false, error: "이미 가입된 이메일이에요." };
+  }
+  const user = { id: uid(), name, email, password, createdAt: new Date().toISOString() };
+  saveUsers([...users, user]);
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ userId: user.id }));
+  return { ok: true, user };
+}
+
+function login(email, password) {
+  const user = getUsers().find((u) => u.email === email && u.password === password);
+  if (!user) return { ok: false, error: "이메일 또는 비밀번호가 올바르지 않아요." };
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ userId: user.id }));
+  return { ok: true, user };
+}
+
+function logout() {
+  localStorage.removeItem(SESSION_STORAGE_KEY);
+}
+
+function getCurrentUser() {
+  const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+  if (!raw) return null;
+  const session = JSON.parse(raw);
+  return getUsers().find((u) => u.id === session.userId) || null;
+}
+
+function isLoggedIn() {
+  return !!getCurrentUser();
+}
+
 /* ---------------- 장바구니 ---------------- */
 
 function getCart() {
@@ -191,6 +242,9 @@ function checkoutCart() {
   const cart = getCart();
   if (cart.length === 0) return null;
 
+  const user = getCurrentUser();
+  if (!user) return null;
+
   const rawOrders = localStorage.getItem("cafe-app-orders");
   // ORDERS is from data.js, which is loaded before utils.js or list.js
   const storedOrders = rawOrders ? JSON.parse(rawOrders) : (typeof ORDERS !== "undefined" ? ORDERS : []);
@@ -198,6 +252,7 @@ function checkoutCart() {
 
   const newOrder = {
     id: nextId,
+    userId: user.id,
     orderDate: new Date().toISOString(),
     status: "주문완료",
     items: [...cart]

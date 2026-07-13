@@ -187,6 +187,10 @@ function getOrders() {
   );
 }
 
+function getOrdersByUser(userId) {
+  return getOrders().filter((order) => order.userId === userId);
+}
+
 function getOrderById(orderId) {
   const orders = getStoredOrdersRaw();
   return orders.find((order) => order.id === Number(orderId)) || null;

@@ -77,6 +77,56 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* ── 헤더 우측 (로그인 상태 + 장바구니) ── */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.auth-link {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.user-chip .user-name {
+  font-weight: 600;
+}
+
+.logout-link {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.logout-link:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
+}
+
 /* ── 본문 ── */
 .home-body {
   padding: var(--spacing-lg) var(--spacing-md) var(--spacing-2xl);
