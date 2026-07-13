@@ -47,11 +47,30 @@
 }
 
 .back-link {
+  transition: all var(--transition-fast);
+  background: linear-gradient(135deg, var(--color-surface), var(--color-bg-secondary));
+  box-shadow: var(--shadow-sm);
+}
+
+.back-link .back-arrow {
+  display: inline-block;
   transition: transform var(--transition-fast);
 }
 
 .back-link:hover {
-  transform: translateX(-2px);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.back-link:hover .back-arrow {
+  transform: translateX(-3px);
+}
+
+.back-link:active {
+  transform: translateY(0) scale(0.92);
 }
 
 /* 장바구니 컨테이너 */
