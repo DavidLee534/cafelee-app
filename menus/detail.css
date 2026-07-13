@@ -91,7 +91,7 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: linear-gradient(135deg, var(--color-bg-secondary), #ecdcc4);
+  background: linear-gradient(135deg, var(--color-bg-secondary), #c9b18c);
   margin-bottom: var(--spacing-md);
 }
 
@@ -107,7 +107,7 @@
   position: absolute;
   bottom: var(--spacing-sm);
   right: var(--spacing-sm);
-  background: rgba(74, 44, 29, 0.72);
+  background: rgba(52, 32, 15, 0.72);
   color: #fffaf3;
   padding: 2px var(--spacing-sm);
   border-radius: var(--radius-sm);

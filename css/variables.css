@@ -1,35 +1,35 @@
 /* ==========================================================================
-   전역 CSS 변수 (라이트 + 웜 브라운/크림 톤, Glass morphism)
+   전역 CSS 변수 (라이트 + 진한 로스팅 커피 브라운 톤, Glass morphism)
    ========================================================================== */
 
 :root {
   /* Color - Base */
-  --color-bg: #faf3e8;
-  --color-bg-secondary: #f5e9d8;
-  --color-surface: #ffffff;
+  --color-bg: #ead9c2;
+  --color-bg-secondary: #e0c9a8;
+  --color-surface: #fffaf5;
 
-  /* Color - Brand (Brown/Cream) */
-  --color-primary: #6f4e37;
-  --color-primary-light: #a67b5b;
-  --color-primary-dark: #4a2c1d;
-  --color-accent: #d9a05b;
-  --color-accent-light: #f0c98d;
+  /* Color - Brand (Brown/Cream, 진한 로스팅 톤) */
+  --color-primary: #5a3825;
+  --color-primary-light: #8c6144;
+  --color-primary-dark: #34200f;
+  --color-accent: #c1863f;
+  --color-accent-light: #e0b571;
 
   /* Color - Text */
-  --color-text: #3b2a1e;
-  --color-text-light: #8c7361;
+  --color-text: #2b1c10;
+  --color-text-light: #7a6553;
   --color-text-inverse: #fffaf3;
 
   /* Color - State */
-  --color-success: #6b9080;
-  --color-danger: #c0392b;
-  --color-border: rgba(111, 78, 55, 0.15);
+  --color-success: #5c8070;
+  --color-danger: #a8321f;
+  --color-border: rgba(90, 56, 37, 0.18);
 
   /* Glass morphism */
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-bg: rgba(255, 250, 245, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.3);
   --glass-blur: 12px;
-  --glass-shadow: 0 8px 32px rgba(74, 44, 29, 0.12);
+  --glass-shadow: 0 8px 32px rgba(52, 32, 15, 0.16);
 
   /* Radius */
   --radius-sm: 8px;
@@ -55,8 +55,8 @@
   --font-size-2xl: 2rem;
 
   /* Shadow */
-  --shadow-sm: 0 2px 8px rgba(74, 44, 29, 0.08);
-  --shadow-md: 0 4px 16px rgba(74, 44, 29, 0.1);
+  --shadow-sm: 0 2px 8px rgba(52, 32, 15, 0.12);
+  --shadow-md: 0 4px 16px rgba(52, 32, 15, 0.16);
 
   /* Transition */
   --transition-fast: 0.15s ease;

@@ -63,7 +63,7 @@
 }
 
 .menu-item:hover {
-  background: rgba(111, 78, 55, 0.08);
+  background: rgba(90, 56, 37, 0.08);
   color: var(--color-primary);
   transform: translateX(4px);
 }
@@ -242,7 +242,7 @@
 }
 
 .recent-order-row:hover {
-  background: rgba(111, 78, 55, 0.06);
+  background: rgba(90, 56, 37, 0.06);
 }
 
 .recent-order-id {

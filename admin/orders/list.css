@@ -63,7 +63,7 @@
 }
 
 .menu-item:hover {
-  background: rgba(111, 78, 55, 0.08);
+  background: rgba(90, 56, 37, 0.08);
   color: var(--color-primary);
   transform: translateX(4px);
 }
@@ -207,7 +207,7 @@
 .search-bar input:focus {
   border-color: var(--color-primary);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(90, 56, 37, 0.1);
 }
 
 .search-icon {

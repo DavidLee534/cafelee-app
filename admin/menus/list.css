@@ -65,7 +65,7 @@
 }
 
 .menu-item:hover {
-  background: rgba(111, 78, 55, 0.08);
+  background: rgba(90, 56, 37, 0.08);
   color: var(--color-primary);
   transform: translateX(4px);
 }
@@ -159,7 +159,7 @@
 }
 
 .btn-secondary:hover {
-  background: rgba(111, 78, 55, 0.1);
+  background: rgba(90, 56, 37, 0.1);
 }
 
 .btn-outline {
@@ -178,7 +178,7 @@
 }
 
 .btn-danger:hover {
-  background: #a0281b;
+  background: #7a2416;
 }
 
 .btn-sm {
@@ -244,7 +244,7 @@
 .search-bar input:focus {
   border-color: var(--color-primary);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(90, 56, 37, 0.1);
 }
 
 .search-icon {
@@ -284,7 +284,7 @@
   position: relative;
   width: 100%;
   height: 110px;
-  background: #eae0d5;
+  background: #d9c9b0;
   overflow: hidden;
 }
 
@@ -372,7 +372,7 @@
   background: var(--color-bg-secondary);
   padding: 2px var(--spacing-sm);
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(111, 78, 55, 0.1);
+  border: 1px solid rgba(90, 56, 37, 0.1);
 }
 
 /* 카드 하단 액션 */
@@ -399,12 +399,12 @@
 }
 
 .action-btn:hover {
-  background: rgba(111, 78, 55, 0.08);
+  background: rgba(90, 56, 37, 0.08);
   color: var(--color-primary);
 }
 
 .action-btn.btn-delete-hover:hover {
-  background: rgba(192, 57, 43, 0.1);
+  background: rgba(168, 50, 31, 0.1);
   color: var(--color-danger);
 }
 
@@ -443,7 +443,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(74, 44, 29, 0.4);
+  background: rgba(52, 32, 15, 0.4);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -775,11 +775,11 @@
 }
 
 .menu-grid.view-list .action-btn:hover {
-  background: rgba(111, 78, 55, 0.15);
+  background: rgba(90, 56, 37, 0.15);
 }
 
 .menu-grid.view-list .action-btn.btn-delete-hover:hover {
-  background: rgba(192, 57, 43, 0.15);
+  background: rgba(168, 50, 31, 0.15);
 }
 
 /* 모바일 리스트 뷰 반응형 */
