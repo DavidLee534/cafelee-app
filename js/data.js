@@ -122,6 +122,8 @@ const MENUS = [
   },
 ];
 
+const ORDER_STATUS_OPTIONS = ["주문완료", "준비중", "제조완료", "픽업완료", "주문취소"];
+
 const ORDERS = [
   {
     id: 1001,
@@ -195,4 +197,18 @@ function getOrderTotal(order) {
     (total, item) => total + item.price * item.quantity,
     0
   );
+}
+
+function saveOrders(orders) {
+  localStorage.setItem("cafe-app-orders", JSON.stringify(orders));
+}
+
+function updateOrderStatus(orderId, status) {
+  const orders = getStoredOrdersRaw();
+  const index = orders.findIndex((order) => order.id === Number(orderId));
+  if (index === -1) return null;
+
+  orders[index] = { ...orders[index], status };
+  saveOrders(orders);
+  return orders[index];
 }

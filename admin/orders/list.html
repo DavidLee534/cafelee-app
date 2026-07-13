@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문 관리 - 카페 앱 관리자</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="list.css">
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="admin-sidebar glass">
+      <div class="sidebar-brand">
+        <span class="brand-emoji">☕</span>
+        <h1 class="brand-title">Cafe Admin</h1>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="../index.html" class="menu-item">
+          <span class="menu-icon">📊</span> 대시보드
+        </a>
+        <a href="../menus/list.html" class="menu-item">
+          <span class="menu-icon">📋</span> 메뉴 관리
+        </a>
+        <a href="list.html" class="menu-item active">
+          <span class="menu-icon">🛍️</span> 주문 관리
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../index.html" class="btn btn-outline btn-sm">
+          <span>🏠</span> 고객 홈 바로가기
+        </a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="main-header glass">
+        <div class="header-info">
+          <h2>주문 관리</h2>
+          <p>접수된 주문을 확인하고 상태를 관리합니다.</p>
+        </div>
+      </header>
+
+      <section class="filter-section glass">
+        <div class="status-filters" id="statusFilters">
+          <button class="filter-btn active" data-status="all">전체</button>
+          <!-- JS로 상태 필터 로드 -->
+        </div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="주문번호 또는 메뉴명을 검색하세요...">
+          <span class="search-icon">🔍</span>
+        </div>
+      </section>
+
+      <section class="order-list-section">
+        <div class="list-header">
+          <div class="col-id">주문번호</div>
+          <div class="col-summary">주문 내역</div>
+          <div class="col-date">주문일시</div>
+          <div class="col-total">합계</div>
+          <div class="col-status">상태</div>
+        </div>
+        <div class="order-list" id="orderList"></div>
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🧾</div>
+          <h3>조건에 맞는 주문이 없습니다</h3>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/utils.js"></script>
+  <script src="list.js" defer></script>
+</body>
+</html>
