@@ -3,10 +3,10 @@
    ========================================================================== */
 
 const CATEGORIES = [
-  { id: "coffee", name: "커피" },
-  { id: "non-coffee", name: "논커피" },
-  { id: "tea", name: "티" },
-  { id: "dessert", name: "디저트" },
+  { id: "coffee", name: "커피", icon: "☕", color: "#5a3825" },
+  { id: "non-coffee", name: "논커피", icon: "🥤", color: "#7a9e8e" },
+  { id: "tea", name: "티", icon: "🍵", color: "#6b8f4e" },
+  { id: "dessert", name: "디저트", icon: "🍰", color: "#c1863f" },
 ];
 
 const MENUS = [

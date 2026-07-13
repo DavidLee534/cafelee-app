@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 소비 통계 - 카페 앱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="stats.css" />
+</head>
+<body>
+  <header class="page-header glass">
+    <a href="index.html" class="icon-btn back-link" aria-label="마이페이지로">
+      <span aria-hidden="true">←</span>
+    </a>
+    <div class="header-text">
+      <h1>나의 소비 통계</h1>
+      <p>월별 지출과 카테고리 비중을 확인해보세요</p>
+    </div>
+  </header>
+
+  <main class="stats-body">
+    <section class="panel glass">
+      <div class="panel-head">
+        <h2 class="panel-title">카테고리별 비중</h2>
+        <div class="panel-controls">
+          <input class="month-input" type="month" id="month-input" />
+          <div class="chart-toggle" id="chart-toggle">
+            <button class="chart-toggle-btn active" data-view="donut">도넛</button>
+            <button class="chart-toggle-btn" data-view="bar">막대</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-body">
+        <div class="donut-wrap" id="donut-wrap"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <h2 class="panel-title">월별 지출 추이</h2>
+        <select class="year-select" id="year-select"></select>
+      </div>
+      <div class="trend-chart" id="trend-chart"></div>
+    </section>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

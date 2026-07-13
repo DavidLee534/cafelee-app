@@ -208,8 +208,14 @@
 /* ── 바로가기 카드 ── */
 .quick-links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-md);
+}
+
+@media (min-width: 480px) {
+  .quick-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .quick-link {
