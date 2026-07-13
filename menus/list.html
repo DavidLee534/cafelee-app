@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메뉴 - 카페 앱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="list.css" />
+</head>
+<body>
+  <header class="page-header glass">
+    <a href="../index.html" class="icon-btn back-link" aria-label="메인으로">
+      <span aria-hidden="true">←</span>
+    </a>
+    <div class="header-text">
+      <h1>메뉴</h1>
+      <p>오늘 마시고 싶은 메뉴를 골라보세요</p>
+    </div>
+    <a href="../basket/list.html" class="icon-btn header-cart" aria-label="장바구니">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-badge" id="cart-badge" data-count="0">0</span>
+    </a>
+  </header>
+
+  <nav class="category-tabs" id="category-tabs"></nav>
+
+  <div class="page-body">
+    <aside class="category-sidebar glass" id="category-sidebar"></aside>
+    <main class="menu-grid" id="menu-grid"></main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

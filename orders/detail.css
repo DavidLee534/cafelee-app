@@ -1,0 +1,169 @@
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.icon-btn:hover {
+  background: var(--color-bg-secondary);
+}
+
+.back-link {
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+}
+
+.back-link:hover {
+  transform: translateX(-2px);
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.header-text h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-text p {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-container {
+  max-width: var(--max-width-mobile);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .detail-container {
+    max-width: 560px;
+  }
+}
+
+.detail-summary {
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.detail-summary .order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.order-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.status-badge {
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+}
+
+.status-badge.cancelled {
+  background: var(--color-text-light);
+}
+
+.detail-summary .order-id {
+  font-family: "Outfit", sans-serif;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+}
+
+.item-row .item-name {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 2px;
+}
+
+.item-row .item-option {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+}
+
+.item-row .item-price {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+}
+
+.total-bar .label {
+  font-size: var(--font-size-md);
+  color: var(--color-text-light);
+}
+
+.total-bar .amount {
+  font-family: "Outfit", sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-light);
+  padding: var(--spacing-2xl) 0;
+}
