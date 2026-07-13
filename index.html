@@ -27,19 +27,26 @@
 
   <main class="home-body">
     <section class="hero glass">
+      <div class="hero-decor hero-decor-1" aria-hidden="true"></div>
+      <div class="hero-decor hero-decor-2" aria-hidden="true"></div>
+      <span class="hero-watermark" aria-hidden="true">☕</span>
       <p class="hero-eyebrow">오늘도 좋은 하루</p>
       <h1 class="hero-title">향긋한 커피 한 잔,<br />지금 주문해보세요</h1>
       <a href="menus/list.html" class="btn-cta">메뉴 보러가기 →</a>
     </section>
 
     <section class="section">
+      <p class="section-eyebrow">MENU</p>
       <h2 class="section-title">카테고리</h2>
       <div class="category-grid" id="category-grid"></div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">인기 메뉴</h2>
+        <div>
+          <p class="section-eyebrow">BEST</p>
+          <h2 class="section-title">인기 메뉴</h2>
+        </div>
         <a href="menus/list.html" class="section-link">전체보기 →</a>
       </div>
       <div class="menu-grid" id="popular-grid"></div>
@@ -47,19 +54,19 @@
 
     <section class="quick-links">
       <a href="menus/list.html" class="quick-link glass">
-        <span class="quick-link-icon">☕</span>
+        <span class="quick-link-icon" style="background:rgba(90,56,37,0.14); color:var(--color-primary)">☕</span>
         <span>메뉴</span>
       </a>
       <a href="basket/list.html" class="quick-link glass">
-        <span class="quick-link-icon">🛒</span>
+        <span class="quick-link-icon" style="background:rgba(193,134,63,0.16); color:var(--color-accent)">🛒</span>
         <span>장바구니</span>
       </a>
       <a href="orders/list.html" class="quick-link glass">
-        <span class="quick-link-icon">🧾</span>
+        <span class="quick-link-icon" style="background:rgba(92,128,112,0.16); color:var(--color-success)">🧾</span>
         <span>주문내역</span>
       </a>
       <a href="my/index.html" class="quick-link glass">
-        <span class="quick-link-icon">👤</span>
+        <span class="quick-link-icon" style="background:rgba(140,97,68,0.16); color:var(--color-primary-light)">👤</span>
         <span>마이페이지</span>
       </a>
     </section>

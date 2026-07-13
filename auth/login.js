@@ -9,7 +9,7 @@ if (signupLink && redirect) {
 
 /* 이미 로그인된 상태면 목적지로 바로 이동 */
 if (isLoggedIn()) {
-  window.location.href = redirect ? decodeURIComponent(redirect) : "../my/index.html";
+  window.location.href = redirect ? decodeURIComponent(redirect) : "../index.html";
 }
 
 document.getElementById("login-form").addEventListener("submit", (e) => {
@@ -25,5 +25,5 @@ document.getElementById("login-form").addEventListener("submit", (e) => {
     return;
   }
 
-  window.location.href = redirect ? decodeURIComponent(redirect) : "../my/index.html";
+  window.location.href = redirect ? decodeURIComponent(redirect) : "../index.html";
 });

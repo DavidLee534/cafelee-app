@@ -7,7 +7,7 @@ if (loginLink && redirect) {
 }
 
 if (isLoggedIn()) {
-  window.location.href = redirect ? decodeURIComponent(redirect) : "../my/index.html";
+  window.location.href = redirect ? decodeURIComponent(redirect) : "../index.html";
 }
 
 function validate() {
@@ -51,5 +51,5 @@ document.getElementById("signup-form").addEventListener("submit", (e) => {
     return;
   }
 
-  window.location.href = redirect ? decodeURIComponent(redirect) : "../my/index.html";
+  window.location.href = redirect ? decodeURIComponent(redirect) : "../index.html";
 });
